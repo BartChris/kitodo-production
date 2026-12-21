@@ -47,6 +47,7 @@ import org.kitodo.production.services.data.WorkflowConditionService;
 import org.kitodo.production.services.data.WorkflowService;
 import org.kitodo.production.services.dataeditor.DataEditorService;
 import org.kitodo.production.services.dataeditor.RulesetManagementService;
+import org.kitodo.production.services.dataeditor.StructuringImportService;
 import org.kitodo.production.services.dataformat.MetsService;
 import org.kitodo.production.services.file.FileService;
 import org.kitodo.production.services.image.ImageService;
@@ -102,6 +103,7 @@ public class ServiceManager {
     private static SearchFieldService searchFieldService;
     private static SecurityAccessService securityAccessService;
     private static SessionService sessionService;
+    private static StructuringImportService structuringImportService;
     private static TaskService taskService;
     private static TemplateService templateService;
     private static UserService userService;
@@ -401,6 +403,13 @@ public class ServiceManager {
         }
     }
 
+    private static void initializeStructuringImportService() {
+        if (Objects.isNull(structuringImportService)) {
+            logServiceInitialization();
+            structuringImportService = new StructuringImportService();
+        }
+    }
+
     private static void initializeOpacConfigurationService() {
         if (Objects.isNull(importConfigurationService)) {
             logServiceInitialization();
@@ -466,6 +475,18 @@ public class ServiceManager {
         initializeDataEditorService();
         logServiceDelivery();
         return dataEditorService;
+    }
+
+    /**
+     * Initialize StructuringImportService if it is not yet initialized
+     * and next return it.
+     *
+     * @return StructuringImportService object
+     */
+    public static StructuringImportService getStructuringImportService() {
+        initializeStructuringImportService();
+        logServiceDelivery();
+        return structuringImportService;
     }
 
     /**

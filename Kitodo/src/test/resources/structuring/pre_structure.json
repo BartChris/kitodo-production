@@ -1,0 +1,21 @@
+{
+  "$schema": "https://kitodo.org/schemas/kitodo-production/structuring/1.0.0/schema.json",
+  "elements": [
+    {
+      "page": "01",
+      "type": "Chapter",
+      "label": "First chapter",
+      "metadata": [
+        {
+          "key": "TitleDocMain",
+          "value": "First chapter title"
+        }
+      ]
+    },
+    {
+      "page": "03",
+      "type": "Chapter",
+      "label": "Second chapter"
+    }
+  ]
+}

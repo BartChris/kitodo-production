@@ -1,0 +1,10 @@
+{
+  "$schema": "https://example.org/unsupported/schema.json",
+  "elements": [
+    {
+      "page": "01",
+      "type": "Chapter",
+      "label": "Invalid schema"
+    }
+  ]
+}

@@ -15,6 +15,7 @@ import static org.kitodo.constants.StringConstants.EDIT;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.Serializable;
 import java.net.URI;
@@ -69,6 +70,7 @@ import org.kitodo.exceptions.InvalidImagesException;
 import org.kitodo.exceptions.InvalidMetadataValueException;
 import org.kitodo.exceptions.MediaNotFoundException;
 import org.kitodo.exceptions.NoSuchMetadataFieldException;
+import org.kitodo.exceptions.StructuringImportException;
 import org.kitodo.production.enums.ObjectType;
 import org.kitodo.production.forms.ValidatableForm;
 import org.kitodo.production.forms.createprocess.ProcessDetail;
@@ -90,6 +92,7 @@ import org.xml.sax.SAXException;
 public class DataEditorForm extends ValidatableForm implements MetadataTreeTableInterface, RulesetSetupInterface, Serializable {
 
     private static final Logger logger = LogManager.getLogger(DataEditorForm.class);
+    private static final String PRE_STRUCTURE_FILENAME = "pre_structure.json";
 
     /**
      * Backing bean for the add doc struc type dialog.
@@ -1557,5 +1560,51 @@ public class DataEditorForm extends ValidatableForm implements MetadataTreeTable
     @Override
     public void proceed() {
         updateMetadataDialog.updateCatalogMetadata(false);
+    }
+
+    /**
+     * Imports a structuring proposal into the current workpiece.
+     * Replaces the existing logical structure, but does not save the METS file.
+     */
+    public void importPreStructure() {
+        try {
+            URI uri = mainFileUri.resolve(PRE_STRUCTURE_FILENAME);
+            int importedStructureCount;
+            try (InputStream input = ServiceManager.getFileService().read(uri)) {
+                metadataPanel.preserve();
+                importedStructureCount = ServiceManager.getStructuringImportService()
+                    .importStructure(workpiece, process, input, getRulesetManagement(),
+                        getAcquisitionStage(), getPriorityList());
+            }
+            selectedMedia.clear();
+            structurePanel.show(true);
+            galleryPanel.updateStripes();
+            paginationPanel.show();
+            updateToDefaultSelection();
+            checkForChanges();
+            logger.info("Imported {} structure elements into workpiece", importedStructureCount);
+            Helper.setMessage(Helper.getTranslation(
+                "dataEditor.structuringImport.success", String.valueOf(importedStructureCount)));
+        } catch (StructuringImportException e) {
+            logger.warn("Structuring proposal rejected: {}", e.getMessage());
+            Helper.setErrorMessage("dataEditor.structuringImport.error",
+                e.getLocalizedMessage());
+        } catch (Exception e) {
+            Helper.setErrorMessage("dataEditor.structuringImport.error", logger, e);
+        }
+    }
+
+    /**
+     * Determines whether a structuring proposal can be imported.
+     * A proposal can only be imported if the root logical element
+     * is selected and the proposal file exists.
+     *
+     * @return whether a structuring proposal can be imported
+     */
+    public boolean canImportPreStructure() {
+        return getSelectedStructure()
+            .filter(division -> division == workpiece.getLogicalStructure())
+            .isPresent()
+            && ServiceManager.getFileService().fileExist(mainFileUri.resolve(PRE_STRUCTURE_FILENAME));
     }
 }

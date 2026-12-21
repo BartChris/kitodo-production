@@ -1,0 +1,16 @@
+{
+  "$schema": "https://kitodo.org/schemas/kitodo-production/structuring/1.0.0/schema.json",
+  "elements": [
+    {
+      "page": "01",
+      "type": "Chapter",
+      "label": "Disallowed metadata",
+      "metadata": [
+        {
+          "key": "UnknownMetadata",
+          "value": "Value"
+        }
+      ]
+    }
+  ]
+}

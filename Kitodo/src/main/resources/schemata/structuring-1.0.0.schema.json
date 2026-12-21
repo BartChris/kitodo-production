@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kitodo.org/schemas/kitodo-production/structuring/1.0.0/schema.json",
+  "title": "Kitodo Structuring Proposal",
+  "description": "A flat structuring proposal for a Kitodo.Production workpiece.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "elements"],
+  "properties": {
+    "$schema": {
+      "const": "https://kitodo.org/schemas/kitodo-production/structuring/1.0.0/schema.json"
+    },
+    "elements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["page", "type"],
+        "properties": {
+          "page": {
+            "type": "string",
+            "pattern": "\\S",
+            "description": "Canonical media name."
+          },
+          "type": {
+            "type": "string",
+            "pattern": "\\S",
+            "description": "Structural element type from the Kitodo ruleset."
+          },
+          "label": {
+            "type": "string",
+            "description": "Optional label of the structural element."
+          },
+          "metadata": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["key", "value"],
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "pattern": "\\S",
+                  "description": "Metadata key from the Kitodo ruleset."
+                },
+                "value": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

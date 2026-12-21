@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!--
+  * (c) Kitodo. Key to digital objects e. V. <contact@kitodo.org>
+  *
+  * This file is part of the Kitodo project.
+  *
+  * It is licensed under GNU General Public License version 3 or later.
+  *
+  * For the full copyright and license information, please read the
+  * GPL3-License.txt file that was distributed with this source code.
+  -->
+<mets:mets xmlns:xlink="http://www.w3.org/1999/xlink"
+           xmlns:kitodo="http://meta.kitodo.org/v1/"
+           xmlns:mets="http://www.loc.gov/METS/">
+    <mets:metsHdr CREATEDATE="2026-01-01T00:00:00.000+01:00"/>
+    <mets:dmdSec ID="DMDLOG_0000">
+        <mets:mdWrap MDTYPE="OTHER" OTHERMDTYPE="KITODO">
+            <mets:xmlData>
+                <kitodo:kitodo>
+                    <kitodo:metadata name="TitleDocMain">Structuring import test</kitodo:metadata>
+                </kitodo:kitodo>
+            </mets:xmlData>
+        </mets:mdWrap>
+    </mets:dmdSec>
+    <mets:fileSec>
+        <mets:fileGrp USE="DEFAULT">
+            <mets:file ID="FILE_DEFAULT_01" MIMETYPE="image/jpeg">
+                <mets:FLocat xlink:href="images/default/01.jpg" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="FILE_DEFAULT_02" MIMETYPE="image/jpeg">
+                <mets:FLocat xlink:href="images/default/02.jpg" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="FILE_DEFAULT_03" MIMETYPE="image/jpeg">
+                <mets:FLocat xlink:href="images/default/03.jpg" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="FILE_DEFAULT_04" MIMETYPE="image/jpeg">
+                <mets:FLocat xlink:href="images/default/04.jpg" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="FILE_DEFAULT_05" MIMETYPE="image/jpeg">
+                <mets:FLocat xlink:href="images/default/05.jpg" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+        <mets:fileGrp USE="THUMBS">
+            <mets:file ID="FILE_THUMBS_01" MIMETYPE="image/jpeg">
+                <mets:FLocat xlink:href="images/thumbs/01.jpg" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="FILE_THUMBS_02" MIMETYPE="image/jpeg">
+                <mets:FLocat xlink:href="images/thumbs/02.jpg" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="FILE_THUMBS_03" MIMETYPE="image/jpeg">
+                <mets:FLocat xlink:href="images/thumbs/03.jpg" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="FILE_THUMBS_04" MIMETYPE="image/jpeg">
+                <mets:FLocat xlink:href="images/thumbs/04.jpg" LOCTYPE="URL"/>
+            </mets:file>
+            <mets:file ID="FILE_THUMBS_05" MIMETYPE="image/jpeg">
+                <mets:FLocat xlink:href="images/thumbs/05.jpg" LOCTYPE="URL"/>
+            </mets:file>
+        </mets:fileGrp>
+    </mets:fileSec>
+    <mets:structMap TYPE="PHYSICAL">
+        <mets:div ID="PHYS_0000" TYPE="physSequence">
+            <mets:div ID="PHYS_0001" TYPE="page" ORDER="1" ORDERLABEL="-">
+                <mets:fptr FILEID="FILE_DEFAULT_01"/>
+                <mets:fptr FILEID="FILE_THUMBS_01"/>
+            </mets:div>
+            <mets:div ID="PHYS_0002" TYPE="page" ORDER="2" ORDERLABEL="-">
+                <mets:fptr FILEID="FILE_DEFAULT_02"/>
+                <mets:fptr FILEID="FILE_THUMBS_02"/>
+            </mets:div>
+            <mets:div ID="PHYS_0003" TYPE="page" ORDER="3" ORDERLABEL="-">
+                <mets:fptr FILEID="FILE_DEFAULT_03"/>
+                <mets:fptr FILEID="FILE_THUMBS_03"/>
+            </mets:div>
+            <mets:div ID="PHYS_0004" TYPE="page" ORDER="4" ORDERLABEL="-">
+                <mets:fptr FILEID="FILE_DEFAULT_04"/>
+                <mets:fptr FILEID="FILE_THUMBS_04"/>
+            </mets:div>
+            <mets:div ID="PHYS_0005" TYPE="page" ORDER="5" ORDERLABEL="-">
+                <mets:fptr FILEID="FILE_DEFAULT_05"/>
+                <mets:fptr FILEID="FILE_THUMBS_05"/>
+            </mets:div>
+        </mets:div>
+    </mets:structMap>
+    <mets:structMap TYPE="LOGICAL">
+        <mets:div ID="LOG_0000" DMDID="DMDLOG_0000" TYPE="Monograph" ORDER="1"/>
+    </mets:structMap>
+</mets:mets>

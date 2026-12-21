@@ -1,0 +1,25 @@
+{
+  "$schema": "https://kitodo.org/schemas/kitodo-production/structuring/1.0.0/schema.json",
+  "elements": [
+    {
+      "page": "01",
+      "type": "Chapter",
+      "label": "First"
+    },
+    {
+      "page": "01",
+      "type": "Chapter",
+      "label": "Second"
+    },
+    {
+      "page": "01",
+      "type": "Chapter",
+      "label": "Third"
+    },
+    {
+      "page": "03",
+      "type": "Chapter",
+      "label": "Fourth"
+    }
+  ]
+}

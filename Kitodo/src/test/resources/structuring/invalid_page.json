@@ -1,0 +1,10 @@
+{
+  "$schema": "https://kitodo.org/schemas/kitodo-production/structuring/1.0.0/schema.json",
+  "elements": [
+    {
+      "page": "99",
+      "type": "Chapter",
+      "label": "Unknown page"
+    }
+  ]
+}

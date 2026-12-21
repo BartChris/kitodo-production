@@ -65,6 +65,30 @@
                                         onstart="$('#loadingScreen').show()"
                                         oncomplete="$('#loadingScreen').hide()"/>
                     </h:panelGroup>
+                    <h:panelGroup id="importPreStructureButtonWrapper"
+                                  title="#{DataEditorForm.canImportPreStructure() ?
+                                   msgs['dataEditor.structuringImport.title'] :
+                                   msgs['dataEditor.structuringImport.canNotImport']}">
+                        <p:commandButton id="importPreStructureButton"
+                                         icon="fa fa-sitemap"
+                                         styleClass="secondary"
+                                         action="#{DataEditorForm.importPreStructure()}"
+                                         rendered="#{SecurityAccessController.hasAuthorityToEditProcessStructureData()}"
+                                         disabled="#{not DataEditorForm.canImportPreStructure()}"
+                                         process="@this"
+                                         update="logicalTree
+                                         paginationForm:paginationWrapperPanel
+                                         metadataAccordion:logicalMetadataWrapperPanel
+                                         metadataAccordion:logicalMetadataHeader
+                                         galleryWrapperPanel
+                                         notifications"
+                                         onstart="$('#loadingScreen').show()"
+                                         oncomplete="$('#loadingScreen').hide()">
+                            <p:confirm header="#{msgs['dataEditor.structuringImport.title']}"
+                                       message="#{msgs['dataEditor.structuringImport.confirm']}"
+                                       icon="ui-icon-alert"/>
+                        </p:commandButton>
+                    </h:panelGroup>
                 </p:row>
             </p:panelGrid>
         </h:form>
